@@ -1,0 +1,1 @@
+.data.entities.nodes |   map({     sam: (.accounts[]? | select(.samAccountName != null) | .samAccountName),     gid: (.riskFactors[]? | select(.groupId != null) | .groupId)   }) |   group_by(.gid) |   map({     key: .[0].gid,     value: map(.sam)   }) |   map(select(.key != null)) |   from_entries 
